@@ -85,12 +85,12 @@ body {
 
 .page__content {
   h2 {
-    padding-bottom: 0.5em;
+    padding-bottom: 0.5em; //默认0.5
     border-bottom: 1px solid $border-color;
   }
 
 	h1, h2, h3, h4, h5, h6 {
-		.header-link {
+		.header-link { //这个是标题右边的那个链接小图标的大小
 			position: relative;
 			inset-inline-start: 0.5em;
 			opacity: 0;
@@ -109,7 +109,7 @@ body {
   p,
   li,
   dl {
-    font-size: 1em;
+    font-size: 0.9em; //正文和电梯里的文字大小，默认1em
   }
 
   /* paragraph indents */

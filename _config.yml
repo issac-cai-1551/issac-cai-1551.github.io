@@ -13,19 +13,19 @@
 # theme                  : "minimal-mistakes-jekyll"
 # remote_theme           : "mmistakes/minimal-mistakes"
 remote_theme             : "mmistakes/minimal-mistakes@4.28.0"
-minimal_mistakes_skin    : "default" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
+minimal_mistakes_skin    : "dark" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
 
 # Site Settings
-locale                   : "en-US"
+locale                   : "zh-CN"
 direction                : # "ltr" (default), "rtl" # set the direction of the page
-title                    : "蔡's personal website"
+title                    : "蔡氏 个人网站"
 title_separator          : "-"
 subtitle                 : "你曾相信过我; 在天国和居民楼的夹缝中落下的，那是世界的雨" # site tagline that appears below site title in masthead
-name                     : "Cai zeping"
+name                     : "踩着 拼"
 description              : "本人的个人博客，看了也没有意义的."
 url                      : "https://issac-cai-1551.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
-repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
+repository               : "issac-cai-1551/issac-cai-1551.github.io" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
 masthead_title           : # overrides the website title displayed in the masthead, use " " for no title
@@ -116,10 +116,10 @@ analytics:
 # Site Author
 author:
   name             : "蔡泽平"
-  avatar           : # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
-  bio              : "我是一个 **苦逼的** 人."
-  location         : "当代China"
-  email            :
+  avatar           : "/assets/images/OIP.jpg" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
+  bio              : "我是."
+  location         : "中国"
+  email            : "1057990401@qq.com"
   # fediverse      : "@you@instance.social"  # used for fediverse:creator meta tag
   links:
     - label: "Email"
@@ -271,6 +271,9 @@ plugins:
   - jekyll-gist
   - jekyll-feed
   - jekyll-include-cache
+  - jekyll-admin
+  - jekyll-postfiles
+  - jekyll-compose
 
 # mimic GitHub Pages with --safe
 whitelist:
@@ -279,6 +282,9 @@ whitelist:
   - jekyll-gist
   - jekyll-feed
   - jekyll-include-cache
+  - jekyll-admin
+  - jekyll-postfiles
+  - jekyll-compose
 
 
 # Archives
@@ -329,7 +335,21 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
-      comments: # true
+      comments: true
       share: true
       related: true
 
+# jekyll-compose 官方自定义配置
+jekyll_compose:
+  default_front_matter:
+    posts:
+      layout: "single"
+      toc: true
+      toc_sticky: true
+      author_profile: true
+      read_time: true
+      comments: true
+      share: true
+      related: true
+      categories: []
+      tags: []

@@ -5,5 +5,53 @@ search: false
 
 @charset "utf-8";
 
+// ----- skins 调色部分 -----------
+
+// skin的每个文件对应一个主题，例如air等，但大部分主题都有公用的变量
+// 这里的变量好像就是CSS的变量，但是我已经忘了
+
+// $background-color: rgb(43, 82, 58) ;
+$text-color: rgb(244, 231, 231) ;
+$muted-text-color: rgb(244, 244, 134) ; //小字(例如最新文章，时间低于一小时这些的颜色)
+$link-color: rgb(255, 0, 0);
+// ----- end skins 调色部分 -----------
+
+//$paragraph-indent: true;
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+@import "custom"; // custom partials 自定义内容可以放到这里面
+
+.page__content p {
+  font-size: 0.8em;
+}
+
+.page__content h2 {
+    color :rgb(1, 194, 194);
+    padding-top : 0.5em;
+    padding-left : 0.4em;
+    background-color: rgb(183, 28, 28);
+}
+
+.page__content h3 {
+    color :rgb(4, 154, 67);
+    padding-top : 0.3em;
+    padding-bottom : 0.3em;
+    padding-left : 0.6em;
+    border-bottom: 1px solid $border-color;
+}
+
+.page__content h4 {
+    color :rgb(255, 69, 243);
+    padding-top : 0.1em;
+    padding-bottom : 0.1em;
+    padding-left : 1.5em;
+    // border-bottom: 1px solid $border-color;
+    border-left: 3px solid $border-color;
+}
+
+.sidebar {
+    background-color: rgb(54 77 122);
+    padding-left: 3.5em;
+}
+
