@@ -1,10 +1,13 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Markdown from "../components/misc/Markdown.astro";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
 ---
 
-<Layout title="页面找不到" noIndex>
-  <div class="reading">
-    <h1>页面找不到</h1>
-    <p class="prose">可以从<a href="/year-archive/">文章归档</a>查找，或<a href="/">返回首页</a>。</p>
+<MainGridLayout title="页面找不到">
+  <div class="card-base px-6 py-6 md:px-9">
+    <Markdown indexContent={false}>
+      <h1>页面找不到</h1>
+      <p>可以从<a href="/archive/">文章归档</a>查找，或<a href="/">返回首页</a>。</p>
+    </Markdown>
   </div>
-</Layout>
+</MainGridLayout>

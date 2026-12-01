@@ -1,16 +1,20 @@
 ---
-import Layout from './Layout.astro';
+import type { MarkdownLayoutProps } from "astro";
+import Markdown from "../components/misc/Markdown.astro";
+import MainGridLayout from "./MainGridLayout.astro";
 
-interface Props {
-  frontmatter: { title: string; cover?: string };
-}
-const { title, cover } = Astro.props.frontmatter;
+const { title, cover } = Astro.props.frontmatter as MarkdownLayoutProps<{
+  title: string;
+  cover?: string;
+}>["frontmatter"];
 ---
 
-<Layout title={title}>
-  <article class="reading">
-    <h1>{title}</h1>
-    {cover && <img class="cover" src={cover} alt="" />}
-    <div class="prose"><slot /></div>
-  </article>
-</Layout>
+<MainGridLayout title={title} description={title}>
+  <div class="card-base px-6 py-6 md:px-9">
+    <Markdown>
+      <h1>{title}</h1>
+      {cover && <img src={cover} alt="" />}
+      <slot />
+    </Markdown>
+  </div>
+</MainGridLayout>

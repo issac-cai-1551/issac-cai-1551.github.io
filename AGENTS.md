@@ -1,12 +1,8 @@
 ## Development
 
-When starting the dev server, use background mode:
+Run `corepack pnpm check` to check types and `corepack pnpm build` to build the site and Pagefind index.
 
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Use `corepack pnpm preview` to test the built site, including search.
 
 ## Documentation
 

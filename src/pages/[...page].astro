@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths, Page } from "astro";
+import type { CollectionEntry } from "astro:content";
+import Pagination from "../components/control/Pagination.astro";
+import PostDetail from "../components/PostDetail.astro";
+import PostPage from "../components/PostPage.astro";
+import { PAGE_SIZE } from "../constants/constants";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPosts } from "../utils/content-utils";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getSortedPosts();
+  const listings = paginate(posts, { pageSize: PAGE_SIZE });
+  const legacyPosts = posts.flatMap((entry) =>
+    entry.data.path
+      ? [{ params: { page: entry.data.path.slice(1, -1) }, props: { entry } }]
+      : [],
+  );
+  return [...listings, ...legacyPosts];
+}) satisfies GetStaticPaths;
+
+type Post = CollectionEntry<"posts">;
+type Props = { page: Page<Post> } | { entry: Post };
+const props = Astro.props;
+---
+
+{"entry" in props ? (
+  <PostDetail entry={props.entry} />
+) : (
+  <MainGridLayout>
+    <PostPage page={props.page} />
+    <Pagination class="mx-auto onload-animation" page={props.page}
+      style={`animation-delay: calc(var(--content-delay) + ${props.page.data.length * 50}ms)`} />
+  </MainGridLayout>
+)}

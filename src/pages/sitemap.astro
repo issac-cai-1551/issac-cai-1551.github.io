@@ -1,19 +1,25 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PostList from '../components/PostList.astro';
-import { getPosts, sitePages } from '../lib/blog';
+import Markdown from "../components/misc/Markdown.astro";
+import { sitePages } from "../constants/site-pages";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPostsList } from "../utils/content-utils";
+import { getPostUrl } from "../utils/url-utils";
 
-const posts = await getPosts();
+const posts = await getSortedPostsList();
 ---
 
-<Layout title="站点地图">
-  <div class="reading">
-    <h1>站点地图</h1>
-    <h2>页面</h2>
-    <ul class="sitemap-links">
-      {sitePages.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
-    </ul>
-    <h2>文章</h2>
-    <PostList posts={posts} />
+<MainGridLayout title="站点地图">
+  <div class="card-base px-6 py-6 md:px-9">
+    <Markdown indexContent={false}>
+      <h1>站点地图</h1>
+      <h2>页面</h2>
+      <ul>
+        {sitePages.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+      <h2>文章</h2>
+      <ul>
+        {posts.map((post) => <li><a href={getPostUrl(post)}>{post.data.title}</a></li>)}
+      </ul>
+    </Markdown>
   </div>
-</Layout>
+</MainGridLayout>

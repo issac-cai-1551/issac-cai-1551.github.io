@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostDetail from "@components/PostDetail.astro";
+import { getSortedPosts } from "@utils/content-utils";
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.filter(({ data }) => !data.path).map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"posts">;
+}
+
+const { entry } = Astro.props;
+---
+
+<PostDetail entry={entry} />

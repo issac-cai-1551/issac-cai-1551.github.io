@@ -1,27 +1,29 @@
 # 个人网站
 
-[博客](https://issac-cai-1551.github.io/) · [Jekyll 备份](https://github.com/issac-cai-1551/issac-cai-1551.github.io/tree/backup/jekyll-2026-12-01)
+[博客](https://issac-cai-1551.github.io/) · [Astro Blog 备份](https://github.com/issac-cai-1551/issac-cai-1551.github.io/tree/backup/astro-blog-starter) · [Jekyll 备份](https://github.com/issac-cai-1551/issac-cai-1551.github.io/tree/backup/jekyll-2026-12-01)
 
-由于我实在不想用那那个Jekyll了，现在已经换成Astro模板了。
+本网站使用 Astro 和 [Fuwari](https://github.com/saicaca/fuwari)。
 
 ## 本地开发
 
-使用 Node.js 24。
+使用 Node.js 24 和 pnpm 9.14.4。
 
 ```sh
-npm ci
-npm run dev
-npm run build
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+corepack pnpm check
+corepack pnpm build
+corepack pnpm preview
 ```
 
-文章放在 `src/content/blog/` 里面，支持 Markdown 和 MDX。
+全文搜索索引在构建时生成。用 `corepack pnpm preview` 可以检查实际搜索结果。
 
-每篇文章在 Markdown 开头设置 `title`、`date` 和 `path`。日期用带引号的 `YYYY-MM-DD`，路径以斜杠开头和结尾。
+## 写文章
 
-分类、标签、摘要和头图可选。
+Markdown 文章放在 `src/content/posts/`。必填字段是 `title` 和 `published`，发布日期用 `YYYY-MM-DD`（不加引号）。分类、标签、摘要和头图可选。
 
-旧文章保留了上线前的路径，保持 `path` 即可维持旧链接。旧图片按原始公开路径保存在 `public/`，新文章也可以把图片与 Markdown 放在同一目录并相对引用。
+新文章默认使用 `/posts/<文件名>/`。迁入的文章保留了原来的 `path`，改动这个值会更改公开链接。旧图片按原始公开路径放在 `public/`。主题设置在 `src/config.ts`。
 
 ## 部署
 
-推送到 `master` 会触发 `.github/workflows/pages.yml`。也可在 Actions 手动运行 **Deploy Astro to GitHub Pages**。仓库的 Pages 发布来源为 **GitHub Actions**。
+推送到 `master` 会触发 `.github/workflows/pages.yml`。仓库的 Pages 发布来源为 **GitHub Actions**。
