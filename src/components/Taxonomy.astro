@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PostList from './PostList.astro';
+import { getPosts } from '../lib/blog';
+
+interface Props {
+  kind: 'categories' | 'tags';
+  title: string;
+}
+const { kind, title } = Astro.props;
+const posts = await getPosts();
+const groups = [...new Set(posts.flatMap(({ data }) => data[kind]))]
+  .sort((a, b) => a.localeCompare(b, 'zh-CN'));
+---
+
+<Layout title={title}>
+  <div class="reading">
+    <h1>{title}</h1>
+    <div class="prose"><slot /></div>
+    {groups.map((name) => (
+      <section class="archive-section" id={name}>
+        <h2>{name}</h2>
+        <PostList posts={posts.filter(({ data }) => data[kind].includes(name))} />
+      </section>
+    ))}
+  </div>
+</Layout>

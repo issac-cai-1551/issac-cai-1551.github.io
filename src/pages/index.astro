@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PostList from '../components/PostList.astro';
+import { blog, getPosts } from '../lib/blog';
+
+const posts = await getPosts();
+---
+
+<Layout>
+  <section class="hero">
+    <img class="avatar" src={blog.avatar} width="72" height="72" alt="" />
+    <h1>{blog.title}</h1>
+    <p>{blog.tagline}</p>
+  </section>
+  <section aria-labelledby="recent-posts">
+    <h2 id="recent-posts">最新文章</h2>
+    <PostList posts={posts.slice(0, 5)} />
+    {posts.length > 5 && <p><a href="/year-archive/">查看所有文章</a></p>}
+  </section>
+</Layout>

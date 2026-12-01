@@ -1,27 +1,17 @@
 {
-  "name": "minimal-mistakes",
-  "private": true,
-  "version": "4.28.0",
-  "description": "Minimal Mistakes 2 column Jekyll theme.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mmistakes/minimal-mistakes.git"
-  },
-  "keywords": [
-    "jekyll",
-    "theme",
-    "minimal"
-  ],
-  "author": "Michael Rose",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/mmistakes/minimal-mistakes/issues"
-  },
-  "homepage": "https://mmistakes.github.io/minimal-mistakes/",
+  "name": "exotic-ephemera",
+  "type": "module",
+  "version": "0.0.1",
   "engines": {
-    "node": ">= 0.10.0"
+    "node": ">=22.23.4"
   },
-  "devDependencies": {
-    "uglify-js": "^3.17.4"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
   }
 }

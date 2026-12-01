@@ -1,0 +1,16 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  frontmatter: { title: string; cover?: string };
+}
+const { title, cover } = Astro.props.frontmatter;
+---
+
+<Layout title={title}>
+  <article class="reading">
+    <h1>{title}</h1>
+    {cover && <img class="cover" src={cover} alt="" />}
+    <div class="prose"><slot /></div>
+  </article>
+</Layout>

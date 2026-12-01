@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { blog, formatDate, getPosts } from '../lib/blog';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({
+    params: { path: post.data.path.slice(1, -1) },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const { title, date, description, path, cover, categories, tags } = post.data;
+const { Content, headings } = await render(post);
+---
+
+<Layout title={title} description={description} canonical={path}>
+  <article class="reading">
+    <a class="back-link" href="/year-archive/">文章归档</a>
+    <h1>{title}</h1>
+    <p class="post-meta">
+      <time datetime={date}>{formatDate(date)}</time> · {blog.author}
+      {categories.map((category) => <a href={`/categories/#${encodeURIComponent(category)}`}>{category}</a>)}
+    </p>
+    {cover && <img class="cover" src={cover} alt="" />}
+    {headings.length > 0 && (
+      <details class="toc">
+        <summary>文章目录</summary>
+        <ul>
+          {headings.filter(({ depth }) => depth <= 3).map(({ depth, slug, text }) => (
+            <li class={depth === 3 ? 'subheading' : undefined}><a href={`#${slug}`}>{text}</a></li>
+          ))}
+        </ul>
+      </details>
+    )}
+    <div class="prose"><Content /></div>
+    {tags.length > 0 && (
+      <ul class="tag-list" aria-label="文章标签">
+        {tags.map((tag) => <li><a href={`/tags/#${encodeURIComponent(tag)}`}>{tag}</a></li>)}
+      </ul>
+    )}
+  </article>
+</Layout>
