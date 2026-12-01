@@ -1,15 +1,16 @@
 import { getCollection } from 'astro:content';
 
 export const blog = {
-  title: '蔡氏 个人网站',
+  title: 'Czp 个人网站',
   description: '本人的个人博客，看了也没有意义的.',
-  tagline: '你曾相信过我; 在天国和居民楼的夹缝中落下的，那是世界的雨',
+  tagline: '.....',
   author: '蔡泽平',
   avatar: '/assets/images/OIP.jpg',
 };
 
 export const navigation = [
   { href: '/', label: '首页' },
+  { href: '/blog/', label: '博客' },
   { href: '/year-archive/', label: '归档' },
   { href: '/categories/', label: '分类' },
   { href: '/tags/', label: '标签' },
@@ -24,7 +25,7 @@ export const sitePages = [
 ];
 
 export async function getPosts() {
-  const posts = await getCollection('posts');
+  const posts = await getCollection('blog');
   return posts.sort((a, b) =>
     b.data.date.localeCompare(a.data.date) || a.data.path.localeCompare(b.data.path, 'zh-CN')
   );

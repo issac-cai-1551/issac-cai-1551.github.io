@@ -1,8 +1,8 @@
 ---
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import Layout from '../layouts/Layout.astro';
-import { blog, formatDate, getPosts } from '../lib/blog';
+import BlogPost from '../layouts/BlogPost.astro';
+import { getPosts } from '../lib/blog';
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({
@@ -12,37 +12,55 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  post: CollectionEntry<'posts'>;
+  post: CollectionEntry<'blog'>;
 }
+
 const { post } = Astro.props;
-const { title, date, description, path, cover, categories, tags } = post.data;
+const { tags } = post.data;
 const { Content, headings } = await render(post);
 ---
 
-<Layout title={title} description={description} canonical={path}>
-  <article class="reading">
-    <a class="back-link" href="/year-archive/">文章归档</a>
-    <h1>{title}</h1>
-    <p class="post-meta">
-      <time datetime={date}>{formatDate(date)}</time> · {blog.author}
-      {categories.map((category) => <a href={`/categories/#${encodeURIComponent(category)}`}>{category}</a>)}
-    </p>
-    {cover && <img class="cover" src={cover} alt="" />}
-    {headings.length > 0 && (
-      <details class="toc">
-        <summary>文章目录</summary>
-        <ul>
-          {headings.filter(({ depth }) => depth <= 3).map(({ depth, slug, text }) => (
-            <li class={depth === 3 ? 'subheading' : undefined}><a href={`#${slug}`}>{text}</a></li>
-          ))}
-        </ul>
-      </details>
-    )}
-    <div class="prose"><Content /></div>
-    {tags.length > 0 && (
-      <ul class="tag-list" aria-label="文章标签">
-        {tags.map((tag) => <li><a href={`/tags/#${encodeURIComponent(tag)}`}>{tag}</a></li>)}
+<BlogPost {...post.data}>
+  <a href="/year-archive/">文章归档</a>
+  {headings.length > 0 && (
+    <details class="toc">
+      <summary>文章目录</summary>
+      <ul>
+        {headings.filter(({ depth }) => depth <= 3).map(({ depth, slug, text }) => (
+          <li class:list={{ subheading: depth === 3 }}><a href={`#${slug}`}>{text}</a></li>
+        ))}
       </ul>
-    )}
-  </article>
-</Layout>
+    </details>
+  )}
+  <Content />
+  {tags.length > 0 && (
+    <ul class="tag-list" aria-label="文章标签">
+      {tags.map((tag) => <li><a href={`/tags/#${encodeURIComponent(tag)}`}>{tag}</a></li>)}
+    </ul>
+  )}
+</BlogPost>
+
+<style>
+  .toc {
+    background: rgba(var(--gray-light), 50%);
+    border-radius: 8px;
+    margin-block: 1.25em;
+    padding: 0.6em 1em;
+  }
+  .toc summary {
+    cursor: pointer;
+  }
+  .toc ul {
+    padding-left: 1.25em;
+  }
+  .subheading {
+    margin-left: 1em;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+    padding: 0;
+    list-style: none;
+  }
+</style>

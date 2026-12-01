@@ -1,51 +1,36 @@
 ---
-import { blog, navigation } from '../lib/blog';
-import '../styles/site.css';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { blog } from '../lib/blog';
 
 interface Props {
   title?: string;
   description?: string;
-  canonical?: string;
+  image?: string;
   noIndex?: boolean;
+  wide?: boolean;
 }
 
-const { title, description = blog.description, canonical, noIndex = false } = Astro.props;
+const { title, description = blog.description, image, noIndex, wide } = Astro.props;
 const pageTitle = title ? `${title} | ${blog.title}` : blog.title;
-const currentPath = Astro.url.pathname;
-const canonicalUrl = new URL(canonical ?? currentPath, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/jpeg" href={blog.avatar} />
-    {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
-    <link rel="alternate" type="application/atom+xml" title={blog.title} href="/feed.xml" />
-    <title>{pageTitle}</title>
+    <BaseHead title={pageTitle} description={description} image={image} noIndex={noIndex} />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="site-title" href="/">{blog.title}</a>
-        <nav aria-label="主导航">
-          {navigation.map(({ href, label }) => (
-            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
-          ))}
-        </nav>
-      </div>
-    </header>
-    <main class="shell" id="main"><slot /></main>
-    <footer class="site-footer shell">
-      <span>{blog.author}</span>
-      <div>
-        <a href="/feed.xml">订阅</a>
-        <a href="/sitemap/">站点地图</a>
-      </div>
-    </footer>
+    <Header />
+    <main class:list={{ wide }} id="main"><slot /></main>
+    <Footer />
   </body>
 </html>
+
+<style>
+  .wide {
+    width: 960px;
+  }
+</style>

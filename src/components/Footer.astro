@@ -1,0 +1,28 @@
+---
+import { blog } from '../lib/blog';
+
+const today = new Date();
+---
+
+<footer>
+  <span>&copy; {today.getFullYear()} {blog.author}</span>
+  <div class="links">
+    <a href="/feed.xml">订阅</a>
+    <a href="/sitemap/">站点地图</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 2em 1em 3em;
+    background: linear-gradient(var(--gray-gradient)) no-repeat;
+    color: rgb(var(--gray));
+    text-align: center;
+  }
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 0.75em;
+  }
+</style>

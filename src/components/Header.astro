@@ -1,0 +1,53 @@
+---
+import { blog, navigation } from '../lib/blog';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+  <nav aria-label="主导航">
+    <a class="brand" href="/">{blog.title}</a>
+    <div class="internal-links">
+      {navigation.map(({ href, label }) => <HeaderLink href={href}>{label}</HeaderLink>)}
+    </div>
+  </nav>
+</header>
+
+<style>
+  header {
+    padding-inline: 1em;
+    background: white;
+    box-shadow: 0 2px 8px rgba(var(--black), 5%);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .brand {
+    padding-block: 0.45em;
+    color: rgb(var(--black));
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .internal-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .internal-links :global(a) {
+    padding: 0.65em 0.5em;
+    color: rgb(var(--black));
+    border-bottom: 4px solid transparent;
+    text-decoration: none;
+  }
+  .internal-links :global(a.active) {
+    border-bottom-color: var(--accent);
+  }
+  @media (max-width: 720px) {
+    .internal-links :global(a) {
+      padding: 0.45em 0.35em;
+      font-size: 0.875em;
+    }
+  }
+</style>
