@@ -1,0 +1,56 @@
+settings:
+  content:
+    merge: true
+
+media:
+  input: public/assets/images
+  output: /assets/images
+  categories: [image]
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: src/content/posts
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, published, category, draft]
+      sort: [published, title]
+      search: [title, description, tags]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: published
+        label: 发布日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: description
+        label: 摘要
+        type: text
+      - name: category
+        label: 分类
+        type: string
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: image
+        label: 封面图
+        type: image
+      - name: body
+        label: 正文
+        type: rich-text

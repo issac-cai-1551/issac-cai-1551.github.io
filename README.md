@@ -20,7 +20,7 @@ corepack pnpm preview
 
 ## 写文章
 
-Markdown 文章放在 `src/content/posts/`。必填字段是 `title` 和 `published`，发布日期用 `YYYY-MM-DD`（不加引号）。分类、标签、摘要和头图可选。
+Markdown 文章放在 `src/content/posts/`。必填字段是 `title` 和 `published`，发布日期用 `YYYY-MM-DD`。分类、标签、摘要和头图可选。也可以在浏览器里写作，见 [Pages CMS 使用指南](docs/pages-cms.md)。
 
 新文章默认使用 `/posts/<文件名>/`。迁入的文章保留了原来的 `path`，改动这个值会更改公开链接。旧图片按原始公开路径放在 `public/`。主题设置在 `src/config.ts`。
 
